@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acesheets Training Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ── Acesheets Brand Colors ── */
+  --green:#2E7D32;        /* primary dark green */
+  --green-mid:#388E3C;    /* mid green */
+  --green-light:#E8F5E9;  /* light green bg */
+  --green-xlight:#F1F8F1; /* very light green tint */
+  --orange:#E84040;       /* logo accent red-orange */
+  --orange-light:#FFF0F0;
+  --navy:#1B2B52;         /* dark footer/header navy */
+  --navy-mid:#243461;
+
+  /* ── UI Neutrals ── */
+  --bg:#F7F9F7;
+  --white:#FFFFFF;
+  --surface:#FFFFFF;
+  --surface2:#F4F6F4;
+  --border:#E0E8E0;
+  --border2:#C8D8C8;
+  --text:#1A1A1A;
+  --text2:#374151;
+  --muted:#6B7280;
+  --muted2:#9CA3AF;
+
+  --font:'Inter',sans-serif;
+  --mono:'Fira Code',monospace;
+  --sw:295px;
+  --hh:64px;
+  --ann:38px; /* announcement bar */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--surface2)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--green)}
+a{color:var(--green);text-decoration:none}
+
+/* ═══════════════════════════════════════════════════
+   ANNOUNCEMENT BAR
+═══════════════════════════════════════════════════ */
+#ann-bar{
+  height:var(--ann);background:var(--green);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:500;letter-spacing:.01em;
+  position:fixed;top:0;left:0;right:0;z-index:300;
+}
+#ann-bar strong{font-weight:700;margin-left:6px}
+
+/* ═══════════════════════════════════════════════════
+   LOGIN SCREEN
+═══════════════════════════════════════════════════ */
+#login-screen{
+  position:fixed;inset:0;background:var(--bg);z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  padding-top:var(--ann);
+  background-image:radial-gradient(ellipse at 20% 50%, rgba(46,125,50,.06) 0%,transparent 60%);
+}
+.login-card{
+  background:var(--white);border:1px solid var(--border);border-radius:16px;
+  padding:44px;width:440px;max-width:94vw;
+  box-shadow:0 4px 24px rgba(0,0,0,.07);
+}
+.login-logo{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.logo-icon{width:42px;height:42px;position:relative;flex-shrink:0}
+.logo-icon svg{width:42px;height:42px}
+.login-logo-text h1{font-size:17px;font-weight:800;color:var(--navy);line-height:1}
+.login-logo-text span{font-size:11px;color:var(--muted);font-weight:400}
+.login-divider{width:1px;height:32px;background:var(--border);margin:0 4px}
+.login-academy{font-size:13px;font-weight:600;color:var(--green)}
+.lc-h2{font-size:26px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.lc-p{font-size:13.5px;color:var(--muted);margin-bottom:26px;line-height:1.65}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--text2);margin-bottom:5px}
+.form-group input{
+  width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:9px;
+  padding:11px 13px;font-size:14px;font-family:var(--font);color:var(--text);outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.form-group input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(46,125,50,.1)}
+.form-group input::placeholder{color:var(--muted2)}
+.btn-login{
+  width:100%;background:var(--green);color:#fff;border:none;border-radius:10px;
+  padding:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font);
+  margin-top:6px;transition:background .2s,transform .1s;letter-spacing:.01em;
+}
+.btn-login:hover{background:var(--green-mid)}
+.btn-login:active{transform:scale(.99)}
+.login-admin-link{text-align:center;margin-top:14px;font-size:12px;color:var(--muted);cursor:pointer;transition:color .15s}
+.login-admin-link:hover{color:var(--green)}
+.login-error{color:var(--orange);font-size:12.5px;margin-top:6px;display:none;font-weight:500}
+.login-features{display:flex;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.lf-item{flex:1;text-align:center;font-size:10.5px;color:var(--muted);line-height:1.5}
+.lf-item .lf-icon{font-size:18px;margin-bottom:3px;display:block}
+
+/* ═══════════════════════════════════════════════════
+   TOPBAR
+═══════════════════════════════════════════════════ */
+#topbar{
+  position:fixed;top:var(--ann);left:0;right:0;height:var(--hh);
+  background:var(--white);border-bottom:1.5px solid var(--border);z-index:200;
+  display:flex;align-items:center;padding:0 20px;gap:14px;
+  box-shadow:0 1px 8px rgba(0,0,0,.05);
+}
+#hbtn{
+  width:36px;height:36px;border-radius:8px;background:var(--bg);
+  border:1.5px solid var(--border);cursor:pointer;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;gap:5px;flex-shrink:0;transition:all .15s;
+}
+#hbtn:hover{border-color:var(--green);background:var(--green-light)}
+#hbtn span{width:15px;height:2px;background:var(--text2);border-radius:1px;transition:all .3s}
+#hbtn.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+#hbtn.open span:nth-child(2){opacity:0}
+#hbtn.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.tb-logo{display:flex;align-items:center;gap:8px;flex:1}
+.tb-logo svg{width:34px;height:34px}
+.tb-logo-text{display:flex;flex-direction:column}
+.tb-logo-text .t1{font-size:14px;font-weight:800;color:var(--navy);line-height:1}
+.tb-logo-text .t2{font-size:10px;color:var(--green);font-weight:600;letter-spacing:.03em}
+.tb-sep{width:1px;height:28px;background:var(--border)}
+.tb-module-name{font-size:13px;font-weight:600;color:var(--muted);display:none}
+.tb-right{display:flex;align-items:center;gap:10px}
+.ring-wrap{display:flex;align-items:center;gap:6px}
+.ring-wrap svg{width:34px;height:34px}
+.ring-wrap circle{fill:none;stroke-width:3;transition:stroke-dashoffset .5s ease}
+#ring-num{font-size:11px;font-weight:700;color:var(--text2)}
+.user-pill{
+  display:flex;align-items:center;gap:7px;background:var(--bg);
+  border:1.5px solid var(--border);border-radius:100px;padding:5px 12px 5px 5px;
+  cursor:pointer;transition:all .15s;
+}
+.user-pill:hover{border-color:var(--green)}
+.user-avatar{
+  width:26px;height:26px;border-radius:50%;background:var(--green);
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;
+}
+.user-name{font-size:12px;font-weight:600;color:var(--text2)}
+.admin-btn{
+  background:var(--navy);color:#fff;border:none;border-radius:8px;
+  padding:7px 13px;font-size:12px;font-weight:600;cursor:pointer;
+  font-family:var(--font);transition:background .15s;
+}
+.admin-btn:hover{background:var(--navy-mid)}
+#tpb{position:absolute;bottom:0;left:0;height:3px;background:var(--green);width:0%;transition:width .3s;border-radius:0 3px 3px 0}
+
+/* ═══════════════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════════════ */
+#sidebar{
+  position:fixed;top:calc(var(--ann) + var(--hh));left:0;bottom:0;
+  width:var(--sw);background:var(--white);border-right:1.5px solid var(--border);
+  overflow-y:auto;z-index:150;transition:transform .3s ease;
+}
+#sidebar.hidden{transform:translateX(calc(-1 * var(--sw)))}
+.sb-search{padding:12px 12px 8px}
+.sb-search input{
+  width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;
+  padding:8px 10px 8px 32px;font-size:12.5px;font-family:var(--font);color:var(--text);
+  outline:none;transition:border-color .2s;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%239CA3AF' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.099zm-5.242 1.656a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:10px center;
+}
+.sb-search input:focus{border-color:var(--green)}
+.sb-search input::placeholder{color:var(--muted2)}
+
+.mod-group{border-bottom:1px solid var(--border)}
+.mod-hdr{
+  display:flex;align-items:center;gap:9px;padding:10px 12px;cursor:pointer;
+  transition:background .12s;position:sticky;top:0;background:var(--white);z-index:2;
+}
+.mod-hdr:hover{background:var(--green-xlight)}
+.mod-hdr.active-mod{background:var(--green-light)}
+.mod-ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.mod-info{flex:1;min-width:0}
+.mod-info .t{font-size:12px;font-weight:700;color:var(--navy);line-height:1.2}
+.mod-info .s{font-size:10.5px;color:var(--muted);margin-top:1px}
+.mod-chev{color:var(--muted2);font-size:12px;flex-shrink:0;transition:transform .25s}
+.mod-hdr.open .mod-chev{transform:rotate(90deg)}
+.mod-pbar{height:2px;margin:0 12px 2px;background:var(--border);border-radius:1px}
+.mod-pfill{height:100%;border-radius:1px;transition:width .4s;background:var(--green)}
+.ll{overflow:hidden;transition:max-height .3s ease}
+
+.li{
+  display:flex;align-items:center;gap:8px;padding:8px 12px 8px 14px;
+  cursor:pointer;border-left:3px solid transparent;transition:all .12s;
+}
+.li:hover{background:var(--green-xlight);border-left-color:var(--border2)}
+.li.active{background:var(--green-light);border-left-color:var(--green)}
+.li.done .ldot{background:var(--green)!important;border-color:var(--green)!important}
+.li.done .lt{color:var(--muted)!important}
+.ldot{width:7px;height:7px;border-radius:50%;border:2px solid var(--border2);background:transparent;flex-shrink:0;transition:all .2s}
+.li.active .ldot{background:var(--green);border-color:var(--green)}
+.linfo{flex:1;min-width:0}
+.lt{font-size:12px;color:var(--text2);font-weight:500;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li.active .lt{color:var(--green);font-weight:700}
+.lmeta{display:flex;gap:4px;margin-top:2px;align-items:center}
+.ldur{font-size:10px;color:var(--muted2)}
+.ltag{font-size:8.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:1px 5px;border-radius:3px}
+.tv{background:#E3F2FD;color:#1565C0}
+.tr{background:#E8F5E9;color:#2E7D32}
+.tq{background:#EDE7F6;color:#5E35B1}
+.tlm{background:#FFF3E0;color:#E65100}
+
+/* ═══════════════════════════════════════════════════
+   MAIN
+═══════════════════════════════════════════════════ */
+#main{margin-left:var(--sw);padding-top:calc(var(--ann) + var(--hh));min-height:100vh;transition:margin-left .3s ease}
+#main.wide{margin-left:0}
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:140}
+#overlay.show{display:block}
+.page{display:none}
+.page.on{display:block;animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ═══════════════════════════════════════════════════
+   WELCOME PAGE
+═══════════════════════════════════════════════════ */
+#pg-welcome-inner{padding:40px 48px;max-width:980px}
+.welcome-banner{
+  background:linear-gradient(135deg,var(--green-light) 0%,#F0F9F0 100%);
+  border:1px solid var(--border2);border-radius:16px;
+  padding:36px 40px;margin-bottom:32px;position:relative;overflow:hidden;
+}
+.welcome-banner::before{
+  content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;
+  background:radial-gradient(circle,rgba(46,125,50,.12),transparent 70%);border-radius:50%;
+}
+.wb-tag{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#fff;
+  border-radius:100px;padding:4px 12px;font-size:11px;font-weight:600;letter-spacing:.04em;margin-bottom:14px}
+.wb-h1{font-size:clamp(24px,3vw,38px);font-weight:800;color:var(--navy);line-height:1.15;margin-bottom:10px}
+.wb-h1 span{color:var(--green)}
+.wb-sub{font-size:14px;color:var(--muted);max-width:500px;line-height:1.7;margin-bottom:24px}
+.wb-stats{display:flex;gap:24px;flex-wrap:wrap}
+.wbs{text-align:center}
+.wbs .n{font-size:22px;font-weight:800;color:var(--green)}
+.wbs .l{font-size:11px;color:var(--muted);margin-top:1px}
+
+/* Section label */
+.sec-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.mod-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:32px}
+.mc{
+  background:var(--white);border:1.5px solid var(--border);border-radius:12px;
+  padding:20px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;
+}
+.mc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:12px 12px 0 0}
+.mc.c1::before{background:var(--green)} .mc.c2::before{background:#1565C0}
+.mc.c3::before{background:#E65100} .mc.c4::before{background:#6A1599}
+.mc.c5::before{background:#00695C} .mc.c6::before{background:var(--orange)}
+.mc:hover{transform:translateY(-2px);border-color:var(--green);box-shadow:0 4px 16px rgba(46,125,50,.12)}
+.mc .i{font-size:24px;margin-bottom:10px}
+.mc .t{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.mc .d{font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:12px}
+.mc .b{display:flex;align-items:center;justify-content:space-between}
+.mc .cnt{font-size:11px;color:var(--muted2)}
+.mc .go{font-size:12px;font-weight:700;color:var(--green)}
+.mc-prog{height:4px;background:var(--border);border-radius:2px;margin-top:10px;overflow:hidden}
+.mc-prog-fill{height:100%;border-radius:2px;background:var(--green);transition:width .4s}
+
+/* ═══════════════════════════════════════════════════
+   LESSON PAGE
+═══════════════════════════════════════════════════ */
+.lp-hdr{
+  background:var(--white);border-bottom:1.5px solid var(--border);
+  padding:20px 40px;display:flex;align-items:flex-start;gap:14px;
+}
+.lp-back{
+  width:32px;height:32px;border-radius:7px;background:var(--bg);border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
+  color:var(--muted);font-size:15px;transition:all .13s;margin-top:3px;
+}
+.lp-back:hover{border-color:var(--green);color:var(--green);background:var(--green-light)}
+.lp-meta{flex:1}
+.lp-bc{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);margin-bottom:5px;font-weight:500}
+.lp-bc-dot{width:4px;height:4px;border-radius:50%;background:var(--border2)}
+.lp-title{font-size:21px;font-weight:800;color:var(--navy);line-height:1.25}
+.lp-sub{font-size:12.5px;color:var(--muted);margin-top:4px}
+.lp-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+.lp-dur{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.btn-done{
+  background:var(--green);color:#fff;border:none;border-radius:8px;
+  padding:9px 18px;font-size:12.5px;font-weight:700;cursor:pointer;
+  font-family:var(--font);transition:background .15s;white-space:nowrap;
+}
+.btn-done:hover{background:var(--green-mid)}
+.btn-done.completed{background:#757575;cursor:default}
+
+.lp-body{padding:32px 40px;max-width:980px}
+
+/* Video */
+.vc{background:#000;border-radius:12px;overflow:hidden;position:relative;padding-top:56.25%;margin-bottom:20px;border:1.5px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.vc iframe{position:absolute;top:0;left:0;width:100%;height:100%}
+.vc-cap{
+  background:var(--green-xlight);border:1px solid var(--border2);border-radius:9px;
+  padding:11px 15px;display:flex;align-items:center;gap:10px;margin-bottom:22px;font-size:13px;
+}
+.vc-cap .vc-icon{width:32px;height:32px;background:var(--green);border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex-shrink:0}
+.vc-cap strong{color:var(--navy);display:block;font-size:12.5px;margin-bottom:1px}
+.vc-cap span{color:var(--muted);font-size:12px}
+
+/* Content blocks */
+.cb{margin-bottom:24px}
+.cb-label{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px;color:var(--muted)}
+.cb-label::after{content:'';flex:1;height:1px;background:var(--border)}
+h2.st{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px}
+h3.su{font-size:14px;font-weight:700;color:var(--navy);margin:20px 0 9px;padding-bottom:7px;border-bottom:1.5px solid var(--border)}
+p.bt{font-size:13.5px;color:var(--text2);line-height:1.8;margin-bottom:11px}
+
+/* Key points grid */
+.kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:9px;margin:12px 0}
+.ki{background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:13px 14px;transition:all .15s}
+.ki:hover{border-color:var(--green);background:var(--green-xlight)}
+.ki .ei{font-size:18px;margin-bottom:7px}
+.ki .kt{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.ki .kd{font-size:11.5px;color:var(--muted);line-height:1.55}
+.ki .kd code{background:#e8f0e8;padding:0 4px;border-radius:3px;font-family:var(--mono);font-size:11px;color:var(--green)}
+
+/* Code block */
+.cw{border-radius:10px;overflow:hidden;border:1.5px solid var(--border);margin:12px 0;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+.ct{background:var(--navy);padding:9px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:none}
+.clang{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A5B4CC}
+.cfile{font-size:11px;color:#6B7A9A}
+.cpbtn{font-size:11px;color:#A5B4CC;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:5px;padding:2px 9px;cursor:pointer;font-family:var(--font);transition:all .12s}
+.cpbtn:hover{background:rgba(255,255,255,.15);color:#fff}
+.cpbtn.cp{border-color:var(--green);color:#4CAF50}
+pre.cd{background:#0D1B2A;padding:20px 22px;overflow-x:auto;margin:0}
+pre.cd code{font-family:var(--mono);font-size:12.5px;line-height:2;color:#C9D1D9}
+.kw{color:#ff7b72}.fn{color:#d2a8ff}.str{color:#a5d6ff}.cm{color:#3D4B62;font-style:italic}
+.num{color:#ffa657}.var{color:#79c0ff}.prop{color:#ffa657}
+
+/* Callouts */
+.ca{border-radius:9px;padding:13px 16px;margin:12px 0;display:flex;gap:11px;align-items:flex-start}
+.ca .ci{font-size:16px;flex-shrink:0;margin-top:1px}
+.ca p{font-size:13px;margin:0;line-height:1.7}
+.ca strong{display:block;font-size:12.5px;font-weight:700;margin-bottom:2px}
+.ct-tip{background:#E8F5E9;border:1px solid #A5D6A7}
+.ct-tip strong,.ct-tip p{color:#1B5E20}
+.ct-warn{background:#FFF8E1;border:1px solid #FFD54F}
+.ct-warn strong,.ct-warn p{color:#E65100}
+.ct-info{background:#E3F2FD;border:1px solid #90CAF9}
+.ct-info strong,.ct-info p{color:#0D47A1}
+.ct-key{background:#EDE7F6;border:1px solid #B39DDB}
+.ct-key strong,.ct-key p{color:#4527A0}
+.ct-danger{background:#FFEBEE;border:1px solid #EF9A9A}
+.ct-danger strong,.ct-danger p{color:#B71C1C}
+
+/* Table */
+.tw{overflow-x:auto;border-radius:9px;border:1.5px solid var(--border);margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+table{width:100%;border-collapse:collapse}
+thead tr{background:var(--navy)}
+th{padding:10px 14px;text-align:left;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#A5B4CC}
+td{padding:10px 14px;font-size:12.5px;color:var(--text2);border-top:1px solid var(--border)}
+td code{background:var(--green-light);padding:1px 5px;border-radius:4px;font-family:var(--mono);font-size:11.5px;color:var(--green)}
+td strong{color:var(--navy);font-weight:600}
+tr:hover td{background:var(--green-xlight)}
+
+/* Steps */
+.sl{margin:12px 0}
+.si{display:flex;gap:13px;margin-bottom:13px}
+.sn{width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sc{flex:1;padding-top:2px}
+.sc strong{display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.sc p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.6}
+
+/* Formula grid */
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:9px;margin:11px 0}
+.fi{background:var(--surface2);border:1.5px solid var(--border);border-radius:9px;padding:12px 14px;transition:border-color .15s}
+.fi:hover{border-color:var(--green)}
+.fi .fn2{font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--navy);margin-bottom:3px}
+.fi .fd{font-size:11.5px;color:var(--muted);line-height:1.5}
+.fi .fe{font-family:var(--mono);font-size:10.5px;color:var(--green);margin-top:5px;display:block}
+
+/* Quiz */
+.qshell{background:var(--surface2);border:1.5px solid var(--border);border-radius:12px;padding:22px;margin:14px 0}
+.qshell .qt{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.qshell .qs{font-size:12px;color:var(--muted);margin-bottom:16px}
+.qq{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:11px}
+.qo{list-style:none}
+.qo li{padding:10px 13px;border:1.5px solid var(--border);border-radius:8px;background:var(--white);margin-bottom:6px;font-size:12.5px;color:var(--text2);cursor:pointer;transition:all .13s;display:flex;align-items:center;gap:9px}
+.qo li:hover{border-color:var(--green);color:var(--navy);background:var(--green-xlight)}
+.qo li.correct{border-color:var(--green);background:#E8F5E9;color:#1B5E20;pointer-events:none}
+.qo li.wrong{border-color:var(--orange);background:#FFEBEE;color:#B71C1C;pointer-events:none}
+.qo li.dis{pointer-events:none;opacity:.5}
+.ol{width:20px;height:20px;border-radius:5px;background:var(--border);font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted)}
+.qo li.correct .ol{background:#A5D6A7;color:#1B5E20}
+.qo li.wrong .ol{background:#EF9A9A;color:#B71C1C}
+.qexp{display:none;margin-top:10px;padding:11px 13px;background:#E8F5E9;border:1px solid #A5D6A7;border-radius:7px;font-size:12.5px;color:#1B5E20;line-height:1.7}
+.qexp.on{display:block}
+
+/* Lesson Nav */
+.lnav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 40px;border-top:1.5px solid var(--border);
+  background:var(--white);margin-top:8px;
+}
+.nav-btn{display:flex;align-items:center;gap:7px;padding:9px 18px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:var(--white);color:var(--text2);font-family:var(--font);transition:all .13s}
+.nav-btn:hover{border-color:var(--green);color:var(--green);background:var(--green-xlight)}
+.nav-btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+.nav-btn.pri:hover{background:var(--green-mid);border-color:var(--green-mid)}
+.nav-btn.dis{opacity:.3;pointer-events:none}
+
+/* ═══════════════════════════════════════════════════
+   ADMIN PANEL
+═══════════════════════════════════════════════════ */
+#admin-panel{display:none;position:fixed;inset:0;background:rgba(27,43,82,.96);z-index:500;overflow-y:auto;backdrop-filter:blur(6px)}
+#admin-panel.on{display:block;animation:fadeUp .3s ease}
+.admin-wrap{max-width:1100px;margin:0 auto;padding:36px 28px}
+.admin-hdr{
+  background:var(--white);border-radius:14px;padding:24px 28px;
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;
+  box-shadow:0 2px 12px rgba(0,0,0,.1);
+}
+.admin-hdr-left h2{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:3px}
+.admin-hdr-left p{font-size:13px;color:var(--muted)}
+.admin-hdr-right{display:flex;gap:10px;align-items:center}
+.admin-close{background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:8px 15px;font-size:12.5px;font-weight:600;color:var(--text2);cursor:pointer;font-family:var(--font);transition:all .15s}
+.admin-close:hover{border-color:var(--orange);color:var(--orange)}
+.export-btn{background:var(--green);color:#fff;border:none;border-radius:8px;padding:8px 15px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--font);transition:background .15s}
+.export-btn:hover{background:var(--green-mid)}
+.admin-stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.astat{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:16px 20px;flex:1;min-width:130px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.astat .n{font-size:26px;font-weight:800;color:var(--navy)}
+.astat .l{font-size:11px;color:var(--muted);margin-top:2px}
+.admin-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;background:var(--white);border-radius:10px;padding:14px 16px;border:1.5px solid var(--border)}
+.admin-filters input,.admin-filters select{background:var(--bg);border:1.5px solid var(--border);border-radius:7px;padding:8px 11px;font-size:12.5px;font-family:var(--font);color:var(--text);outline:none;transition:border-color .15s}
+.admin-filters input:focus,.admin-filters select:focus{border-color:var(--green)}
+.ptable-wrap{overflow-x:auto;border-radius:12px;border:1.5px solid var(--border);background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:16px}
+.ptable{width:100%;border-collapse:collapse;min-width:720px}
+.ptable thead tr{background:var(--navy)}
+.ptable th{padding:11px 14px;text-align:left;font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#A5B4CC}
+.ptable td{padding:11px 14px;font-size:12.5px;border-top:1px solid var(--border);background:var(--white)}
+.ptable tr:hover td{background:var(--green-xlight)}
+.name-cell{color:var(--navy);font-weight:700}
+.email-cell{color:var(--muted)}
+.date-cell{color:var(--muted2);font-size:11.5px}
+.mini-bar{background:var(--border);border-radius:100px;height:5px;overflow:hidden;margin-bottom:2px}
+.mini-fill{height:100%;border-radius:100px;background:var(--green);transition:width .4s}
+.pct-text{font-size:10.5px;color:var(--muted)}
+.mod-dots{display:flex;gap:3px}
+.mdot{width:9px;height:9px;border-radius:3px}
+.xp-badge-cell{background:var(--green-light);color:var(--green);border-radius:5px;padding:2px 8px;font-size:11px;font-weight:700;display:inline-block}
+.no-data{text-align:center;padding:44px;color:var(--muted)}
+.mod-breakdown{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:20px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+.mod-breakdown h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:14px}
+.mod-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)}
+.mod-row:last-child{border-bottom:none}
+.mod-row .mn{font-size:12.5px;color:var(--text2);flex:1}
+.mod-row .mb{width:130px}
+
+/* XP Toast */
+.xp-toast{position:fixed;bottom:24px;right:24px;background:var(--green);color:#fff;padding:10px 20px;border-radius:100px;font-size:13px;font-weight:700;z-index:9999;animation:fadeUp .3s ease;font-family:var(--font);box-shadow:0 4px 16px rgba(46,125,50,.4)}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════ */
+@media(max-width:768px){
+  #sidebar{transform:translateX(calc(-1 * var(--sw)))}
+  #sidebar.mob{transform:none}
+  #main{margin-left:0!important}
+  #pg-welcome-inner,.lp-body{padding:20px 18px}
+  .lp-hdr{padding:16px 18px}
+  .lnav{padding:16px 18px}
+  .welcome-banner{padding:24px 20px}
+  .lp-title{font-size:17px}
+  .admin-wrap{padding:16px 12px}
+  .tb-module-name{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ ANNOUNCEMENT BAR ════════════════════════════════════════════ -->
+<div id="ann-bar">🎓 Acesheets Associate Developer Training Program — <strong>Complete all 6 modules to graduate</strong></div>
+
+<!-- ═══ LOGIN ═══════════════════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <!-- Acesheets logo recreation -->
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+        <path d="M8 32 L18 8 L24 22 L30 12 L36 32" stroke="#2E7D32" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M6 28 C6 28 12 20 18 24 C18 24 22 10 28 18 C28 18 32 14 38 20" stroke="#E84040" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".7"/>
+        <circle cx="18" cy="26" r="3" fill="#2E7D32" opacity=".4"/>
+      </svg>
+      <div class="login-logo-text"><h1>ACE SHEETS</h1><span>acesheets.com</span></div>
+      <div class="login-divider"></div>
+      <span class="login-academy">Training Academy</span>
+    </div>
+    <div class="lc-h2">Welcome, Developer 👋</div>
+    <p class="lc-p">Enter your details to begin your onboarding journey. Your progress is tracked automatically across all 6 modules.</p>
+    <div class="form-group"><label>Full Name</label><input type="text" id="in-name" placeholder="e.g. Ahmad Bilal" autocomplete="name"></div>
+    <div class="form-group"><label>Work Email</label><input type="email" id="in-email" placeholder="e.g. ahmad@acesheets.com" autocomplete="email"></div>
+    <button class="btn-login" onclick="doLogin()">Start Training →</button>
+    <div class="login-error" id="login-err">Please enter your name and a valid email address.</div>
+    <div class="login-features">
+      <div class="lf-item"><span class="lf-icon">🎬</span>Video Tutorials</div>
+      <div class="lf-item"><span class="lf-icon">📊</span>Progress Tracking</div>
+      <div class="lf-item"><span class="lf-icon">🏢</span>Internal Loom Videos</div>
+      <div class="lf-item"><span class="lf-icon">🏅</span>45 Lessons</div>
+    </div>
+    <div class="login-admin-link" onclick="showAdminLogin()">🔐 Trainer / Admin View</div>
+  </div>
+</div>
+
+<!-- ═══ TOPBAR ═══════════════════════════════════════════════════════ -->
+<header id="topbar" style="display:none">
+  <button id="hbtn" onclick="toggleSB()"><span></span><span></span><span></span></button>
+  <div class="tb-logo">
+    <svg width="34" height="34" viewBox="0 0 42 42" fill="none">
+      <path d="M8 32 L18 8 L24 22 L30 12 L36 32" stroke="#2E7D32" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M6 28 C6 28 12 20 18 24 C18 24 22 10 28 18 C28 18 32 14 38 20" stroke="#E84040" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".7"/>
+    </svg>
+    <div class="tb-logo-text"><span class="t1">ACE SHEETS</span><span class="t2">Training Academy</span></div>
+  </div>
+  <div class="tb-right">
+    <div class="ring-wrap">
+      <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" stroke="#E0E8E0" style="stroke-dasharray:100;stroke-dashoffset:0"/><circle id="ring-fill" cx="18" cy="18" r="15.9" stroke="#2E7D32" style="stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:50% 50%"/></svg>
+      <span id="ring-num">0%</span>
+    </div>
+    <div class="user-pill" onclick="showUserMenu()">
+      <div class="user-avatar" id="uav">A</div>
+      <span class="user-name" id="uname">User</span>
+    </div>
+    <button class="admin-btn" onclick="openAdmin()">📊 Trainer View</button>
+  </div>
+  <div id="tpb"></div>
+</header>
+<div id="overlay" onclick="closeSB()"></div>
+
+<!-- ═══ SIDEBAR ════════════════════════════════════════════════════ -->
+<nav id="sidebar" style="display:none">
+  <div class="sb-search"><input type="text" placeholder="Search lessons…" oninput="filterL(this.value)"></div>
+  <!-- MODULE 1 -->
+  <div class="mod-group" id="mg1">
+    <div class="mod-hdr open" onclick="togMod(1)">
+      <div class="mod-ic" style="background:#E8F5E9">📗</div>
+      <div class="mod-info"><div class="t">Sheets — Basics</div><div class="s">5 lessons · Beginner</div></div>
+      <span class="mod-chev">›</span>
+    </div>
+    <div class="mod-pbar"><div class="mod-pfill" id="mpf1"></div></div>
+    <div class="ll" id="ll1">
+      <div class="li" onclick="go('1-1')" id="li-1-1"><div class="ldot"></div><div class="linfo"><div class="lt">1.1 · Tutorial for Beginners</div><div class="lmeta"><span class="ldur">⏱ 35 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('1-2')" id="li-1-2"><div class="ldot"></div><div class="linfo"><div class="lt">1.2 · Formulas Tutorial</div><div class="lmeta"><span class="ldur">⏱ 18 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('1-3')" id="li-1-3"><div class="ldot"></div><div class="linfo"><div class="lt">1.3 · Lock Cells & Percentages</div><div class="lmeta"><span class="ldur">⏱ 15 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('1-4')" id="li-1-4"><div class="ldot"></div><div class="linfo"><div class="lt">1.4 · Cell References & Sheets</div><div class="lmeta"><span class="ldur">⏱ 20 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('1-5')" id="li-1-5"><div class="ldot"></div><div class="linfo"><div class="lt">1.5 · Functions Tutorial</div><div class="lmeta"><span class="ldur">⏱ 25 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+    </div>
+  </div>
+  <!-- MODULE 2 -->
+  <div class="mod-group" id="mg2">
+    <div class="mod-hdr" onclick="togMod(2)">
+      <div class="mod-ic" style="background:#E3F2FD">📘</div>
+      <div class="mod-info"><div class="t">Sheets — Intermediate</div><div class="s">8 lessons · Intermediate</div></div>
+      <span class="mod-chev">›</span>
+    </div>
+    <div class="mod-pbar"><div class="mod-pfill" id="mpf2" style="background:#1565C0"></div></div>
+    <div class="ll" id="ll2" style="max-height:0">
+      <div class="li" onclick="go('2-1')" id="li-2-1"><div class="ldot"></div><div class="linfo"><div class="lt">2.1 · IMPORTRANGE Function</div><div class="lmeta"><span class="ldur">⏱ 20 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('2-2')" id="li-2-2"><div class="ldot"></div><div class="linfo"><div class="lt">2.2 · Named Ranges & Dynamic Updates</div><div class="lmeta"><span class="ldur">⏱ 18 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('2-3')" id="li-2-3"><div class="ldot"></div><div class="linfo"><div class="lt">2.3 · SUMIFS & SUM Functions</div><div class="lmeta"><span class="ldur">⏱ 15 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('2-4')" id="li-2-4"><div class="ldot"></div><div class="linfo"><div class="lt">2.4 · Conditional Formatting Rows</div><div class="lmeta"><span class="ldur">⏱ 14 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('2-5')" id="li-2-5"><div class="ldot"></div><div class="linfo"><div class="lt">2.5 · Dynamic Drop-Down Lists</div><div class="lmeta"><span class="ldur">⏱ 16 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('2-6')" id="li-2-6"><div class="ldot"></div><div class="linfo"><div class="lt">2.6 · CF Based on Another Cell</div><div class="lmeta"><span class="ldur">⏱ 14 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('2-7')" id="li-2-7"><div class="ldot"></div><div class="linfo"><div class="lt">2.7 · Highlight Duplicate Values</div><div class="lmeta"><span class="ldur">⏱ 12 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('2-8')" id="li-2-8"><div class="ldot"></div><div class="linfo"><div class="lt">2.8 · Charts & Graphs</div><div class="lmeta"><span class="ldur">⏱ 22 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+    </div>
+  </div>
+  <!-- MODULE 3 -->
+  <div class="mod-group" id="mg3">
+    <div class="mod-hdr" onclick="togMod(3)">
+      <div class="mod-ic" style="background:#FFF3E0">📙</div>
+      <div class="mod-info"><div class="t">Sheets — Advanced</div><div class="s">12 lessons · Advanced</div></div>
+      <span class="mod-chev">›</span>
+    </div>
+    <div class="mod-pbar"><div class="mod-pfill" id="mpf3" style="background:#E65100"></div></div>
+    <div class="ll" id="ll3" style="max-height:0">
+      <div class="li" onclick="go('3-1')" id="li-3-1"><div class="ldot"></div><div class="linfo"><div class="lt">3.1 · IF & IFS Functions</div><div class="lmeta"><span class="ldur">⏱ 18 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('3-2')" id="li-3-2"><div class="ldot"></div><div class="linfo"><div class="lt">3.2 · Matching Values From Two Lists</div><div class="lmeta"><span class="ldur">⏱ 14 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('3-3')" id="li-3-3"><div class="ldot"></div><div class="linfo"><div class="lt">3.3 · VLOOKUP from Another Spreadsheet</div><div class="lmeta"><span class="ldur">⏱ 15 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('3-4')" id="li-3-4"><div class="ldot"></div><div class="linfo"><div class="lt">3.4 · INDEX & MATCH Functions</div><div class="lmeta"><span class="ldur">⏱ 18 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('3-5')" id="li-3-5"><div class="ldot"></div><div class="linfo"><div class="lt">3.5 · VLOOKUP — Exact Match</div><div class="lmeta"><span class="ldur">⏱ 16 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('3-6')" id="li-3-6"><div class="ldot"></div><div class="linfo"><div class="lt">3.6 · VLOOKUP — Approximate Match</div><div class="lmeta"><span class="ldur">⏱ 14 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('3-7')" id="li-3-7"><div class="ldot"></div><div class="linfo"><div class="lt">3.7 · CONCATENATE & JOIN Functions</div><div class="lmeta"><span class="ldur">⏱ 13 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('3-8')" id="li-3-8"><div class="ldot"></div><div class="linfo"><div class="lt">3.8 · Import Data — Another Sheet Pt.1</div><div class="lmeta"><span class="ldur">⏱ 16 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('3-9')" id="li-3-9"><div class="ldot"></div><div class="linfo"><div class="lt">3.9 · Import from Multiple Sheets Pt.2</div><div class="lmeta"><span class="ldur">⏱ 14 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('3-10')" id="li-3-10"><div class="ldot"></div><div class="linfo"><div class="lt">3.10 · SUMIFS/COUNTIFS with Dates</div><div class="lmeta"><span class="ldur">⏱ 18 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('3-11')" id="li-3-11"><div class="ldot"></div><div class="linfo"><div class="lt">3.11 · FILTER Function</div><div class="lmeta"><span class="ldur">⏱ 16 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('3-12')" id="li-3-12"><div class="ldot"></div><div class="linfo"><div class="lt">3.12 · Combining Data with FILTER</div><div class="lmeta"><span class="ldur">⏱ 12 min</span><span class="ltag tlm">LOOM</span></div></div></div>
+    </div>
+  </div>
+  <!-- MODULE 4 -->
+  <div class="mod-group" id="mg4">
+    <div class="mod-hdr" onclick="togMod(4)">
+      <div class="mod-ic" style="background:#EDE7F6">📊</div>
+      <div class="mod-info"><div class="t">Charts & Formatting</div><div class="s">8 lessons · All levels</div></div>
+      <span class="mod-chev">›</span>
+    </div>
+    <div class="mod-pbar"><div class="mod-pfill" id="mpf4" style="background:#6A1599"></div></div>
+    <div class="ll" id="ll4" style="max-height:0">
+      <div class="li" onclick="go('4-1')" id="li-4-1"><div class="ldot"></div><div class="linfo"><div class="lt">4.1 · Charts & Graphs Tutorial</div><div class="lmeta"><span class="ldur">⏱ 22 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('4-2')" id="li-4-2"><div class="ldot"></div><div class="linfo"><div class="lt">4.2 · Advanced Charts</div><div class="lmeta"><span class="ldur">⏱ 20 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('4-3')" id="li-4-3"><div class="ldot"></div><div class="linfo"><div class="lt">4.3 · Line Charts & Trendlines</div><div class="lmeta"><span class="ldur">⏱ 18 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('4-4')" id="li-4-4"><div class="ldot"></div><div class="linfo"><div class="lt">4.4 · Alternating Colors</div><div class="lmeta"><span class="ldur">⏱ 8 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('4-5')" id="li-4-5"><div class="ldot"></div><div class="linfo"><div class="lt">4.5 · Freeze Rows & Columns</div><div class="lmeta"><span class="ldur">⏱ 10 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('4-6')" id="li-4-6"><div class="ldot"></div><div class="linfo"><div class="lt">4.6 · Hide Gridlines & UI Polish</div><div class="lmeta"><span class="ldur">⏱ 8 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('4-7')" id="li-4-7"><div class="ldot"></div><div class="linfo"><div class="lt">4.7 · Collapse / Expand Groups</div><div class="lmeta"><span class="ldur">⏱ 7 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('4-8')" id="li-4-8"><div class="ldot"></div><div class="linfo"><div class="lt">4.8 · Acesheets Product Formatting</div><div class="lmeta"><span class="ldur">⏱ 15 min</span><span class="ltag tlm">LOOM</span></div></div></div>
+    </div>
+  </div>
+  <!-- MODULE 5 -->
+  <div class="mod-group" id="mg5">
+    <div class="mod-hdr" onclick="togMod(5)">
+      <div class="mod-ic" style="background:#E0F2F1">⚡</div>
+      <div class="mod-info"><div class="t">Google Apps Script</div><div class="s">9 lessons · JavaScript</div></div>
+      <span class="mod-chev">›</span>
+    </div>
+    <div class="mod-pbar"><div class="mod-pfill" id="mpf5" style="background:#00695C"></div></div>
+    <div class="ll" id="ll5" style="max-height:0">
+      <div class="li" onclick="go('5-1')" id="li-5-1"><div class="ldot"></div><div class="linfo"><div class="lt">5.1 · Apps Script Introduction</div><div class="lmeta"><span class="ldur">⏱ 30 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('5-2')" id="li-5-2"><div class="ldot"></div><div class="linfo"><div class="lt">5.2 · JavaScript Arrays Pt.1</div><div class="lmeta"><span class="ldur">⏱ 18 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('5-3')" id="li-5-3"><div class="ldot"></div><div class="linfo"><div class="lt">5.3 · 2D Arrays — Read & Write</div><div class="lmeta"><span class="ldur">⏱ 20 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('5-4')" id="li-5-4"><div class="ldot"></div><div class="linfo"><div class="lt">5.4 · Functions & Parameters Pt.3</div><div class="lmeta"><span class="ldur">⏱ 18 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('5-5')" id="li-5-5"><div class="ldot"></div><div class="linfo"><div class="lt">5.5 · Map Method Pt.4</div><div class="lmeta"><span class="ldur">⏱ 16 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('5-6')" id="li-5-6"><div class="ldot"></div><div class="linfo"><div class="lt">5.6 · Programming Like a Pro Pt.5</div><div class="lmeta"><span class="ldur">⏱ 20 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('5-7')" id="li-5-7"><div class="ldot"></div><div class="linfo"><div class="lt">5.7 · indexOf & lastIndexOf Pt.6</div><div class="lmeta"><span class="ldur">⏱ 15 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('5-8')" id="li-5-8"><div class="ldot"></div><div class="linfo"><div class="lt">5.8 · Filter Method Pt.7</div><div class="lmeta"><span class="ldur">⏱ 14 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+      <div class="li" onclick="go('5-9')" id="li-5-9"><div class="ldot"></div><div class="linfo"><div class="lt">5.9 · Get Last Row Pt.10</div><div class="lmeta"><span class="ldur">⏱ 12 min</span><span class="ltag tv">VIDEO</span></div></div></div>
+    </div>
+  </div>
+  <!-- MODULE 6 -->
+  <div class="mod-group" id="mg6">
+    <div class="mod-hdr" onclick="togMod(6)">
+      <div class="mod-ic" style="background:#FFEBEE">🏢</div>
+      <div class="mod-info"><div class="t">Acesheets Internal Approach</div><div class="s">3 lessons · Internal Loom</div></div>
+      <span class="mod-chev">›</span>
+    </div>
+    <div class="mod-pbar"><div class="mod-pfill" id="mpf6" style="background:#E84040"></div></div>
+    <div class="ll" id="ll6" style="max-height:0">
+      <div class="li" onclick="go('6-1')" id="li-6-1"><div class="ldot"></div><div class="linfo"><div class="lt">6.1 · VLOOKUP Internal Approach</div><div class="lmeta"><span class="ldur">⏱ 12 min</span><span class="ltag tlm">LOOM</span></div></div></div>
+      <div class="li" onclick="go('6-2')" id="li-6-2"><div class="ldot"></div><div class="linfo"><div class="lt">6.2 · Segmentation & Safe Ranges</div><div class="lmeta"><span class="ldur">⏱ 15 min</span><span class="ltag tlm">LOOM</span></div></div></div>
+      <div class="li" onclick="go('6-3')" id="li-6-3"><div class="ldot"></div><div class="linfo"><div class="lt">6.3 · Named Ranges Standards</div><div class="lmeta"><span class="ldur">⏱ 10 min</span><span class="ltag tr">READ</span></div></div></div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ MAIN ════════════════════════════════════════════════════════ -->
+<main id="main" style="display:none">
+
+<!-- WELCOME -->
+<div id="pg-welcome" class="page on">
+ <div id="pg-welcome-inner">
+  <div class="welcome-banner">
+    <div class="wb-tag">📚 Associate Developer Onboarding</div>
+    <h1 class="wb-h1">Master the <span>Acesheets</span><br>Developer Toolkit</h1>
+    <p class="wb-sub">Your structured path from Google Sheets fundamentals to advanced Apps Script automation — built on our actual internal training materials.</p>
+    <div class="wb-stats">
+      <div class="wbs"><div class="n">45</div><div class="l">Lessons</div></div>
+      <div class="wbs" style="border-left:1px solid var(--border2);padding-left:24px;margin-left:8px"><div class="n">6</div><div class="l">Modules</div></div>
+      <div class="wbs" style="border-left:1px solid var(--border2);padding-left:24px;margin-left:8px"><div class="n">9+ hrs</div><div class="l">Video Content</div></div>
+      <div class="wbs" style="border-left:1px solid var(--border2);padding-left:24px;margin-left:8px"><div class="n">4</div><div class="l">Internal Looms</div></div>
+    </div>
+  </div>
+
+  <div class="sec-label">Your Learning Path</div>
+  <div class="mod-cards">
+    <div class="mc c1" onclick="go('1-1')"><div class="i">📗</div><div class="t">Sheets — Basics</div><div class="d">Interface, formulas, cell references, and core functions. The foundation of everything we build.</div><div class="b"><span class="cnt">5 lessons · 113 min</span><span class="go">Start →</span></div><div class="mc-prog"><div class="mc-prog-fill" id="mcp1" style="background:var(--green)"></div></div></div>
+    <div class="mc c2" onclick="go('2-1')"><div class="i">📘</div><div class="t">Sheets — Intermediate</div><div class="d">IMPORTRANGE, named ranges, SUMIFS, conditional formatting, dynamic dropdowns.</div><div class="b"><span class="cnt">8 lessons · 131 min</span><span class="go" style="color:#1565C0">Start →</span></div><div class="mc-prog"><div class="mc-prog-fill" id="mcp2" style="background:#1565C0"></div></div></div>
+    <div class="mc c3" onclick="go('3-1')"><div class="i">📙</div><div class="t">Sheets — Advanced</div><div class="d">IF/IFS, VLOOKUP, INDEX/MATCH, FILTER, CONCATENATE, and cross-sheet data imports.</div><div class="b"><span class="cnt">12 lessons · 182 min</span><span class="go" style="color:#E65100">Start →</span></div><div class="mc-prog"><div class="mc-prog-fill" id="mcp3" style="background:#E65100"></div></div></div>
+    <div class="mc c4" onclick="go('4-1')"><div class="i">📊</div><div class="t">Charts & Formatting</div><div class="d">Dashboard design, chart types, alternating colors, freeze panes, Acesheets UI standards.</div><div class="b"><span class="cnt">8 lessons · 108 min</span><span class="go" style="color:#6A1599">Start →</span></div><div class="mc-prog"><div class="mc-prog-fill" id="mcp4" style="background:#6A1599"></div></div></div>
+    <div class="mc c5" onclick="go('5-1')"><div class="i">⚡</div><div class="t">Google Apps Script</div><div class="d">JavaScript, arrays, map/filter methods, reading and writing Sheets programmatically.</div><div class="b"><span class="cnt">9 lessons · 163 min</span><span class="go" style="color:#00695C">Start →</span></div><div class="mc-prog"><div class="mc-prog-fill" id="mcp5" style="background:#00695C"></div></div></div>
+    <div class="mc c6" onclick="go('6-1')"><div class="i">🏢</div><div class="t">Acesheets Internal Approach</div><div class="d">Our actual internal workflow Loom walkthroughs — VLOOKUP approach, safe range patterns.</div><div class="b"><span class="cnt">3 lessons · 37 min</span><span class="go" style="color:#E84040">Start →</span></div><div class="mc-prog"><div class="mc-prog-fill" id="mcp6" style="background:#E84040"></div></div></div>
+  </div>
+
+  <!-- Footer matching brand -->
+  <div style="background:var(--navy);border-radius:12px;padding:24px 28px;display:flex;gap:28px;flex-wrap:wrap;align-items:center;margin-top:8px">
+    <div style="display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:600;flex:1"><span style="font-size:18px">💰</span>100% Internal Training</div>
+    <div style="display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:600;flex:1"><span style="font-size:18px">🎬</span>Real Acesheets Loom Videos</div>
+    <div style="display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:600;flex:1"><span style="font-size:18px">📊</span>Progress Tracked per Developer</div>
+    <div style="display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:600;flex:1"><span style="font-size:18px">🏅</span>45 Curated Lessons</div>
+  </div>
+ </div>
+</div>
+
+<div id="lesson-mount"></div>
+</main>
+
+<!-- ═══ ADMIN PANEL ════════════════════════════════════════════════ -->
+<div id="admin-panel">
+  <div class="admin-wrap">
+    <div class="admin-hdr">
+      <div class="admin-hdr-left">
+        <h2>📊 Trainer Progress Dashboard</h2>
+        <p>Track completion status of all enrolled participants</p>
+      </div>
+      <div class="admin-hdr-right">
+        <button class="export-btn" onclick="exportCSV()">⬇ Export CSV</button>
+        <button class="admin-close" onclick="closeAdmin()">✕ Close</button>
+      </div>
+    </div>
+    <div class="admin-stats" id="admin-stats"></div>
+    <div class="admin-filters">
+      <input type="text" id="asearch" placeholder="🔍 Search participant…" oninput="renderTable()" style="flex:1;min-width:160px">
+      <select id="amod-filter" onchange="renderTable()">
+        <option value="">All Modules</option>
+        <option value="1">Module 1 — Basics</option>
+        <option value="2">Module 2 — Intermediate</option>
+        <option value="3">Module 3 — Advanced</option>
+        <option value="4">Module 4 — Charts</option>
+        <option value="5">Module 5 — Apps Script</option>
+        <option value="6">Module 6 — Internal</option>
+      </select>
+      <select id="apct-filter" onchange="renderTable()">
+        <option value="">All Progress</option>
+        <option value="0">Not Started (0%)</option>
+        <option value="25">≥ 25%</option>
+        <option value="50">≥ 50%</option>
+        <option value="75">≥ 75%</option>
+        <option value="100">Completed (100%)</option>
+      </select>
+    </div>
+    <div class="ptable-wrap">
+      <table class="ptable">
+        <thead><tr>
+          <th>Participant</th><th>Email</th><th>Started</th><th>Last Active</th>
+          <th>Overall Progress</th><th>Modules</th><th>XP</th>
+        </tr></thead>
+        <tbody id="ptbody"></tbody>
+      </table>
+    </div>
+    <div class="mod-breakdown">
+      <h4>📋 Average Module Completion — All Participants</h4>
+      <div id="mod-breakdown-rows"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// LESSON DATA
+// ═══════════════════════════════════════════════
+const LESSONS={
+'1-1':{mod:1,title:'Tutorial for Beginners',bc:'Module 1 — Google Sheets Basics',sub:'Complete walkthrough of the Sheets interface',dur:'35 min',type:'video',ytid:'wQfApf3eci8',ct:'Google Sheets Tutorial for Beginners',cs:'Follow along with a blank Sheet open in another tab.',prev:null,next:'1-2'},
+'1-2':{mod:1,title:'Formulas Tutorial',bc:'Module 1 — Google Sheets Basics',sub:'Core formula syntax — SUM, AVERAGE, operators',dur:'18 min',type:'video',ytid:'MnCkwsw08-U',ct:'Google Sheets Formulas Tutorial — Part 2',cs:'Learn SUM, AVERAGE, basic operators and formula building.',prev:'1-1',next:'1-3'},
+'1-3':{mod:1,title:'Lock Cells in Formulas & Percentages',bc:'Module 1 — Google Sheets Basics',sub:'Absolute references, percentage formatting, and F4',dur:'15 min',type:'video',ytid:'_cYOXdAhz1o',ct:'Lock Cells in Formulas, Percentage & More — Part 3',cs:'Master $A$1 vs A1 vs $A1 — one of the most important Sheets skills.',prev:'1-2',next:'1-4'},
+'1-4':{mod:1,title:'Cell References & Other Sheets',bc:'Module 1 — Google Sheets Basics',sub:'Cross-sheet references, tab references: Sheet2!A1',dur:'20 min',type:'video',ytid:'mTWh3VP6HPk',ct:'Cell References & Referencing Another Sheet — Part 5',cs:'Build formulas that span multiple tabs.',prev:'1-3',next:'1-5'},
+'1-5':{mod:1,title:'Functions Tutorial',bc:'Module 1 — Google Sheets Basics',sub:'COUNT, COUNTA, MAX, MIN, ROUND and more',dur:'25 min',type:'video',ytid:'OJJHVPZTG48',ct:'Google Sheets Functions Tutorial — Part 7',cs:'All the essential built-in functions used daily.',prev:'1-4',next:'2-1'},
+'2-1':{mod:2,title:'IMPORTRANGE Function',bc:'Module 2 — Intermediate Sheets',sub:'Pull live data from other Google Spreadsheets',dur:'20 min',type:'video',ytid:'0yMOMSBENbo',ct:'IMPORTRANGE — Pull Data From Other Spreadsheets',cs:'The key to multi-file data architectures.',prev:'1-5',next:'2-2'},
+'2-2':{mod:2,title:'Named Ranges & Dynamic Updates',bc:'Module 2 — Intermediate Sheets',sub:'Create and use named ranges for robust spreadsheets',dur:'18 min',type:'video',ytid:'lbp4q8fnom0',ct:'Named Ranges, Dynamic Updates with IMPORTRANGE',cs:'The Acesheets standard for building unbreakable systems.',prev:'2-1',next:'2-3'},
+'2-3':{mod:2,title:'SUMIFS & SUM Functions',bc:'Module 2 — Intermediate Sheets',sub:'Conditional summing with single and multiple criteria',dur:'15 min',type:'video',ytid:'0E65pKmWOCQ',ct:'SUMIFS, SUM Functions — Introduction Tutorial',cs:'Essential for any reporting or dashboard work.',prev:'2-2',next:'2-4'},
+'2-4':{mod:2,title:'Conditional Formatting — Rows',bc:'Module 2 — Intermediate Sheets',sub:'Highlight entire rows using custom formula rules',dur:'14 min',type:'video',ytid:'GcAPzRGjunk',ct:'Conditional Formatting Row Tutorial',cs:'The $C2 pattern — locking column, letting row float.',prev:'2-3',next:'2-5'},
+'2-5':{mod:2,title:'Dynamic Drop-Down Lists',bc:'Module 2 — Intermediate Sheets',sub:'Dependent dropdowns that update based on another cell',dur:'16 min',type:'video',ytid:'CgHsGQMKONk',ct:'Dynamic Drop Down Based on Another Cell',cs:'Build cascading dropdowns (Country → City) automatically.',prev:'2-4',next:'2-6'},
+'2-6':{mod:2,title:'Conditional Formatting Based on Another Cell',bc:'Module 2 — Intermediate Sheets',sub:'Apply formatting rules referencing other cells',dur:'14 min',type:'video',ytid:'qUwkTRfYpBw',ct:'Conditional Formatting Based on Another Cell',cs:'More powerful than basic color rules.',prev:'2-5',next:'2-7'},
+'2-7':{mod:2,title:'Highlight Duplicate Values',bc:'Module 2 — Intermediate Sheets',sub:'Find and highlight duplicate data using CF',dur:'12 min',type:'video',ytid:'Y4tZeCeEHvA',ct:'Conditional Formatting — Highlight Duplicates',cs:'Essential for data quality validation.',prev:'2-6',next:'2-8'},
+'2-8':{mod:2,title:'Charts & Graphs',bc:'Module 2 — Intermediate Sheets',sub:'Create professional charts from spreadsheet data',dur:'22 min',type:'video',ytid:'dwjCRddlxEI',ct:'Google Sheets Charts / Graphs Tutorial',cs:'Line, bar, pie, and scorecard charts.',prev:'2-7',next:'3-1'},
+'3-1':{mod:3,title:'IF & IFS Functions',bc:'Module 3 — Advanced Sheets',sub:'If/then/else logic, nested IFS, AND/OR combinations',dur:'18 min',type:'video',ytid:'hG5vKMb0Lpo',ct:'IF & IFS Functions — If, Then, Else Statements',cs:'Decision-making in spreadsheets.',prev:'2-8',next:'3-2'},
+'3-2':{mod:3,title:'Matching Values From Two Lists',bc:'Module 3 — Advanced Sheets',sub:'Compare ranges and find matching/non-matching values',dur:'14 min',type:'video',ytid:'5297VyThjL0',ct:'Get Matching Values From Two Lists / Ranges',cs:'Critical for reconciliation and data comparison tasks.',prev:'3-1',next:'3-3'},
+'3-3':{mod:3,title:'VLOOKUP from Another Spreadsheet',bc:'Module 3 — Advanced Sheets',sub:'Combine VLOOKUP with IMPORTRANGE for cross-file lookups',dur:'15 min',type:'video',ytid:'XBfBkDYdmjk',ct:'VLOOKUP from Another Spreadsheet with IMPORTRANGE',cs:'The most common data retrieval pattern in client work.',prev:'3-2',next:'3-4'},
+'3-4':{mod:3,title:'INDEX & MATCH Functions',bc:'Module 3 — Advanced Sheets',sub:'The flexible alternative to VLOOKUP — any direction',dur:'18 min',type:'video',ytid:'-nqLkqXnAvg',ct:'INDEX & MATCH — VLOOKUP Alternative Tutorial',cs:'Works left, right, and with multiple criteria.',prev:'3-3',next:'3-5'},
+'3-5':{mod:3,title:'VLOOKUP — Exact Match',bc:'Module 3 — Advanced Sheets',sub:'VLOOKUP with UNIQUE, IFERROR, and exact match',dur:'16 min',type:'video',ytid:'8hAn0G-tLWc',ct:'VLOOKUP — UNIQUE, IFERROR, Exact Match',cs:'Always use FALSE for exact match — learn why.',prev:'3-4',next:'3-6'},
+'3-6':{mod:3,title:'VLOOKUP — Approximate Match',bc:'Module 3 — Advanced Sheets',sub:'When and how to use sorted approximate match lookup',dur:'14 min',type:'video',ytid:'AwOM3yzN3so',ct:'VLOOKUP — Approximate Match (Sorted Data)',cs:'For tax brackets, price tiers, and range-based lookups.',prev:'3-5',next:'3-7'},
+'3-7':{mod:3,title:'CONCATENATE & JOIN Functions',bc:'Module 3 — Advanced Sheets',sub:'Join strings: CONCATENATE, JOIN, TEXTJOIN, & operator',dur:'13 min',type:'video',ytid:'Sg6XTFztZdo',ct:'Join Strings — CONCATENATE, JOIN, TEXTJOIN',cs:'Build full names, IDs, email addresses from parts.',prev:'3-6',next:'3-8'},
+'3-8':{mod:3,title:'Import Data from Another Sheet — Part 1',bc:'Module 3 — Advanced Sheets',sub:'Pulling data from another tab within the same file',dur:'16 min',type:'video',ytid:'HnIqhnl1F2A',ct:'Import Data from Another Sheet — Tutorial Part 1',cs:'Internal tab references vs IMPORTRANGE.',prev:'3-7',next:'3-9'},
+'3-9':{mod:3,title:'Import from Multiple Sheets — Part 2',bc:'Module 3 — Advanced Sheets',sub:'Combine data from many tabs into a single summary',dur:'14 min',type:'video',ytid:'4XMB03BqNm4',ct:'Import Data from Multiple Sheets — Tutorial Part 2',cs:'Build master consolidation sheets automatically.',prev:'3-8',next:'3-10'},
+'3-10':{mod:3,title:'SUMIFS/COUNTIFS with Dates',bc:'Module 3 — Advanced Sheets',sub:'Conditional aggregation when range is between dates',dur:'18 min',type:'video',ytid:'AKs3aEtaEKw',ct:'SUMIFS, COUNTIFS, AVERAGEIFS — Between Dates & More',cs:'The correct way to aggregate by date ranges.',prev:'3-9',next:'3-11'},
+'3-11':{mod:3,title:'FILTER Function',bc:'Module 3 — Advanced Sheets',sub:'Dynamic row extraction with logical arrays',dur:'16 min',type:'video',ytid:'JQSlbQeEz1k',ct:'FILTER Function Tutorial — Introduction to Logical Arrays',cs:'The most powerful dynamic formula in modern Sheets.',prev:'3-10',next:'3-12'},
+'3-12':{mod:3,title:'Combining Data with FILTER Function',bc:'Module 3 — Advanced Sheets',sub:'Array syntax with FILTER to combine and segment data',dur:'12 min',type:'loom',loomId:'185be503a3584044b11834a698818421',loomUrl:'https://www.loom.com/share/185be503a3584044b11834a698818421',ct:'Combining Data with FILTER — Array Syntax (Internal)',cs:'{A3:A,B3:B,C3:C} pattern for safe range segmentation.',prev:'3-11',next:'4-1'},
+'4-1':{mod:4,title:'Charts & Graphs Tutorial',bc:'Module 4 — Charts & Formatting',sub:'Create professional business charts',dur:'22 min',type:'video',ytid:'dwjCRddlxEI',ct:'Google Sheets Charts & Graphs — Full Tutorial',cs:'Line, bar, column, pie, and scorecard charts.',prev:'3-12',next:'4-2'},
+'4-2':{mod:4,title:'Advanced Charts',bc:'Module 4 — Charts & Formatting',sub:'Data labels, secondary axis, multiple series, legends',dur:'20 min',type:'video',ytid:'4ug2JrYS5qw',ct:'Advanced Charts — Data Labels, Secondary Axis',cs:'Build the Combo Charts (Line + Column) used in Acesheets dashboards.',prev:'4-1',next:'4-3'},
+'4-3':{mod:4,title:'Line Charts & Trendlines',bc:'Module 4 — Charts & Formatting',sub:'Multiple lines, trendlines, date series, average lines',dur:'18 min',type:'video',ytid:'5au9DsC3Oew',ct:'Line Charts with Multiple Lines, Trendline & Date Series',cs:'For showing trends over time in client reports.',prev:'4-2',next:'4-4'},
+'4-4':{mod:4,title:'Alternating Colors (Zebra Striping)',bc:'Module 4 — Charts & Formatting',sub:'Apply auto-expanding alternating row colors',dur:'8 min',type:'video',ytid:'vF6DvdCrLQ4',ct:'Alternating Colors in Google Sheets',cs:'The Acesheets standard: never manually fill rows gray/white.',prev:'4-3',next:'4-5'},
+'4-5':{mod:4,title:'Freeze Rows & Columns',bc:'Module 4 — Charts & Formatting',sub:'Keep headers visible while scrolling',dur:'10 min',type:'video',ytid:'gaEr_Hwdhuo',ct:'Freeze Rows and Columns — Single or Multiple',cs:'Always freeze headers on data sheets.',prev:'4-4',next:'4-6'},
+'4-6':{mod:4,title:'Hide Gridlines & UI Polish',bc:'Module 4 — Charts & Formatting',sub:'Remove gridlines for clean dashboard presentation',dur:'8 min',type:'video',ytid:'pf5eNOCpKn0',ct:'Hiding Gridlines & Visual Clean-Up',cs:'The Acesheets Clean Canvas rule: no gridlines on client dashboards.',prev:'4-5',next:'4-7'},
+'4-7':{mod:4,title:'Collapse / Expand Row & Column Groups',bc:'Module 4 — Charts & Formatting',sub:'Group rows/columns for expandable sections',dur:'7 min',type:'video',ytid:'0VN8pNyPTDY',ct:'Collapsing & Expanding Rows and Columns',cs:'Keep complex sheets organized and navigable.',prev:'4-6',next:'4-8'},
+'4-8':{mod:4,title:'Acesheets Product Formatting Walkthrough',bc:'Module 4 — Charts & Formatting',sub:'How we format our actual internal products',dur:'15 min',type:'loom',loomId:'ce9d98d1144e43e1ad27f64a801e9ed3',loomUrl:'https://www.loom.com/share/ce9d98d1144e43e1ad27f64a801e9ed3?sid=309823d4-80be-41bb-9123-56019193eefc',ct:'Internal Product Formatting Walkthrough',cs:'See every technique applied to a real Acesheets product.',prev:'4-7',next:'5-1'},
+'5-1':{mod:5,title:'Apps Script Introduction',bc:'Module 5 — Google Apps Script',sub:'Script editor, macros, JavaScript basics, first automation',dur:'30 min',type:'video',ytid:'zvDGxx6dwPo',ct:'Google Apps Script with JavaScript, Macros & Script Editor',cs:'Open your Sheet → Extensions → Apps Script, and follow along.',prev:'4-8',next:'5-2'},
+'5-2':{mod:5,title:'JavaScript Arrays — Part 1',bc:'Module 5 — Google Apps Script',sub:'Array creation, indexing, push, pop, and iteration',dur:'18 min',type:'video',ytid:'tZdSa6p3PHQ',ct:'JavaScript Arrays & Methods — Part 1',cs:'Arrays are how GAS processes sheet rows in memory.',prev:'5-1',next:'5-3'},
+'5-3':{mod:5,title:'2D Arrays — Read & Write to Ranges',bc:'Module 5 — Google Apps Script',sub:'getValues() returns a 2D array — the core GAS skill',dur:'20 min',type:'video',ytid:'FuHuqhrx_rY',ct:'2D Arrays — Reading & Writing to/from Ranges',cs:'The most important performance concept in GAS.',prev:'5-2',next:'5-4'},
+'5-4':{mod:5,title:'JavaScript Functions & Parameters — Part 3',bc:'Module 5 — Google Apps Script',sub:'Declaring functions, parameters, return values, scope',dur:'18 min',type:'video',ytid:'gofQzXnIg7w',ct:'JavaScript Functions & Parameters — Array Methods Part 3',cs:'Writing clean, reusable GAS functions.',prev:'5-3',next:'5-5'},
+'5-5':{mod:5,title:'JavaScript Map Method — Part 4',bc:'Module 5 — Google Apps Script',sub:'Transform every row in an array using map()',dur:'16 min',type:'video',ytid:'WA8QotNEVc4',ct:'JavaScript Arrays & Map Method — Part 4',cs:'The cleanest way to process and transform row data.',prev:'5-4',next:'5-6'},
+'5-6':{mod:5,title:'Programming Like a Pro — Part 5',bc:'Module 5 — Google Apps Script',sub:'Writing professional, readable automation scripts',dur:'20 min',type:'video',ytid:'985XJOeigpA',ct:'Programming Like a Grown Up — Array Methods Part 5',cs:'Code organization, readability, and best practices.',prev:'5-5',next:'5-7'},
+'5-7':{mod:5,title:'indexOf & lastIndexOf — Part 6',bc:'Module 5 — Google Apps Script',sub:'Find positions in arrays — locate headers, search data',dur:'15 min',type:'video',ytid:'S5TbN36E8Uw',ct:'JavaScript indexOf & lastIndexOf — Array Methods Part 6',cs:'Essential for dynamic column lookups.',prev:'5-6',next:'5-8'},
+'5-8':{mod:5,title:'JavaScript Filter Method — Part 7',bc:'Module 5 — Google Apps Script',sub:'Filter arrays with conditions — the JS version of FILTER()',dur:'14 min',type:'video',ytid:'PT_TDhMhWsE',ct:'JavaScript Filter Method — Array Methods Part 7',cs:'Select specific rows from your data array.',prev:'5-7',next:'5-9'},
+'5-9':{mod:5,title:'Get The Last Row — Part 10',bc:'Module 5 — Google Apps Script',sub:'Reliably find the last row with data for dynamic ranges',dur:'12 min',type:'video',ytid:'zWcNzLbJpb0',ct:'How to Get The Last Row — Array Methods Part 10',cs:'A critical utility used in virtually every GAS script.',prev:'5-8',next:'6-1'},
+'6-1':{mod:6,title:'VLOOKUP Internal Approach',bc:'Module 6 — Acesheets Internal Approach',sub:'How the Acesheets team structures VLOOKUP-based systems',dur:'12 min',type:'loom',loomId:'9a8bff757cbd4155b4603d36b0f68d51',loomUrl:'https://www.loom.com/share/9a8bff757cbd4155b4603d36b0f68d51',ct:'Acesheets VLOOKUP Approach (Internal)',cs:'Internal standard for VLOOKUP-driven data systems.',prev:'5-9',next:'6-2'},
+'6-2':{mod:6,title:'Segmentation & Safe Range Patterns',bc:'Module 6 — Acesheets Internal Approach',sub:'How to segment ranges so future changes never break formulas',dur:'15 min',type:'loom',loomId:'9d692cb73f2c4d3c93194352c63f4d34',loomUrl:'https://www.loom.com/share/9d692cb73f2c4d3c93194352c63f4d34',ct:'Safe Range Segmentation (Internal)',cs:'Why we use {G3:G,H3:H,I3:I} instead of G3:I in lookups.',prev:'6-1',next:'6-3'},
+'6-3':{mod:6,title:'Named Ranges — Acesheets Standards',bc:'Module 6 — Acesheets Internal Approach',sub:'Our company standard for named ranges in GAS and Sheets',dur:'10 min',type:'read',prev:'6-2',next:null}
+};
+const TOTAL=Object.keys(LESSONS).length;
+const MOD_NAMES={1:'Sheets Basics',2:'Intermediate',3:'Advanced',4:'Charts & Formatting',5:'Apps Script',6:'Internal'};
+const MOD_COLORS={1:'#2E7D32',2:'#1565C0',3:'#E65100',4:'#6A1599',5:'#00695C',6:'#E84040'};
+
+let CU=null, DB={};
+function loadDB(){try{DB=JSON.parse(localStorage.getItem('ace_lms_v3')||'{}')}catch(e){DB={}}}
+function saveDB(){localStorage.setItem('ace_lms_v3',JSON.stringify(DB))}
+function cu(){return DB[CU.email]}
+function done(id){return cu().completed.includes(id)}
+
+// ── LOGIN
+function doLogin(){
+  const name=document.getElementById('in-name').value.trim();
+  const email=document.getElementById('in-email').value.trim().toLowerCase();
+  const err=document.getElementById('login-err');
+  if(!name||!email.match(/^[^@]+@[^@]+\.[^@]+$/)){err.style.display='block';return}
+  err.style.display='none';
+  loadDB();
+  if(!DB[email]) DB[email]={name,email,started:new Date().toISOString(),lastActive:new Date().toISOString(),completed:[],xp:0};
+  else DB[email].lastActive=new Date().toISOString();
+  saveDB();
+  CU={name,email,initials:name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)};
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('topbar').style.display='flex';
+  document.getElementById('sidebar').style.display='block';
+  document.getElementById('main').style.display='block';
+  document.getElementById('uav').textContent=CU.initials;
+  document.getElementById('uname').textContent=name.split(' ')[0];
+  const ll1=document.getElementById('ll1');
+  ll1.style.maxHeight=ll1.scrollHeight+'px'; ll1.style.overflow='visible';
+  renderHomeProgress(); updateRing();
+}
+function showAdminLogin(){
+  const pw=prompt('Enter trainer password:');
+  if(pw==='acesheets2024'||pw==='admin'){loadDB();openAdmin();}
+  else alert('Incorrect password.');
+}
+
+// ── NAV
+function showPg(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  const p=document.getElementById(id);
+  if(p){p.classList.add('on');window.scrollTo(0,0)}
+}
+function go(id){
+  if(!document.getElementById('pg-'+id)) buildLesson(id);
+  document.querySelectorAll('.li').forEach(l=>l.classList.remove('active'));
+  const li=document.getElementById('li-'+id);
+  if(li){li.classList.add('active');li.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  const m=LESSONS[id].mod;
+  const ll=document.getElementById('ll'+m);
+  if(ll&&(!ll.style.maxHeight||ll.style.maxHeight==='0px')) togMod(m);
+  showPg('pg-'+id);
+}
+function goHome(){
+  document.querySelectorAll('.li').forEach(l=>l.classList.remove('active'));
+  showPg('pg-welcome');
+}
+function togMod(n){
+  const ll=document.getElementById('ll'+n);
+  const hdr=document.querySelector('#mg'+n+' .mod-hdr');
+  if(!ll) return;
+  if(ll.style.maxHeight&&ll.style.maxHeight!=='0px'){
+    ll.style.maxHeight='0px';ll.style.overflow='hidden';hdr.classList.remove('open');
+  } else {
+    ll.style.maxHeight=ll.scrollHeight+'px';ll.style.overflow='visible';hdr.classList.add('open');
+  }
+}
+
+// ── BUILD LESSON PAGE
+function buildLesson(id){
+  const L=LESSONS[id];
+  const isDone=done(id);
+  const pg=document.createElement('div');
+  pg.id='pg-'+id; pg.className='page';
+  let vid='';
+  if(L.type==='video'){
+    vid=`<div class="vc"><iframe src="https://www.youtube.com/embed/${L.ytid}" title="${L.ct}" frameborder="0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div>
+    <div class="vc-cap"><div class="vc-icon">🎬</div><div><strong>${L.ct}</strong><span>${L.cs}</span></div></div>`;
+  } else if(L.type==='loom'){
+    vid=`<div class="vc"><iframe src="https://www.loom.com/embed/${L.loomId}" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div>
+    <div class="vc-cap"><div class="vc-icon" style="background:#E65100">🎥</div><div><strong>${L.ct}</strong><span>${L.cs} <a href="${L.loomUrl}" target="_blank" style="color:#E65100;font-weight:600;margin-left:4px">↗ Open in Loom</a></span></div></div>`;
+  }
+  pg.innerHTML=`
+    <div class="lp-hdr">
+      <div class="lp-back" onclick="goHome()">←</div>
+      <div class="lp-meta">
+        <div class="lp-bc"><span>${L.bc}</span></div>
+        <div class="lp-title">${L.title}</div>
+        <div class="lp-sub">${L.sub}</div>
+      </div>
+      <div class="lp-right">
+        <div class="lp-dur">⏱ ${L.dur}</div>
+        <button class="btn-done ${isDone?'completed':''}" id="bd-${id}" onclick="markDone('${id}',this)">${isDone?'✅ Completed':'✓ Mark Complete'}</button>
+      </div>
+    </div>
+    <div class="lp-body">${vid}${getContent(id)}</div>
+    <div class="lnav">
+      <button class="nav-btn ${L.prev?'':'dis'}" onclick="${L.prev?`go('${L.prev}')`:''}"  >← Previous</button>
+      <button class="nav-btn pri ${L.next?'':'dis'}" onclick="${L.next?`go('${L.next}')`:''}">${L.next?'Next Lesson →':'🎉 All Done!'}</button>
+    </div>`;
+  document.getElementById('lesson-mount').appendChild(pg);
+}
+
+// ── CONTENT
+function getContent(id){
+  const C={
+'1-1':`<div class="cb"><div class="cb-label">Key Concepts</div>
+<div class="kp">
+<div class="ki"><div class="ei">🏷️</div><div class="kt">Cell References</div><div class="kd"><code>A1</code> relative · <code>$A$1</code> absolute · <code>$A1</code> mixed. Press <strong>F4</strong> to cycle.</div></div>
+<div class="ki"><div class="ei">📋</div><div class="kt">Named Ranges</div><div class="kd">Data → Named Ranges. Assign meaningful names like <code>SalesData</code> to replace cryptic coordinates.</div></div>
+<div class="ki"><div class="ei">🗂️</div><div class="kt">Sheet Tabs</div><div class="kd">Reference other tabs: <code>Sheet2!A1</code>. Color-code tabs. Never leave tabs named "Sheet1" in production.</div></div>
+<div class="ki"><div class="ei">🔒</div><div class="kt">Protect Ranges</div><div class="kd">Data → Protect sheets and ranges. Lock formula cells while allowing data entry elsewhere.</div></div>
+</div></div>
+<div class="cb"><div class="cb-label">Acesheets Formatting Standards</div>
+<div class="tw"><table><thead><tr><th>Element</th><th>Rule</th><th>Why</th></tr></thead><tbody>
+<tr><td>Text alignment</td><td>Left-aligned always</td><td>Natural reading direction</td></tr>
+<tr><td>Numbers</td><td>Right-aligned</td><td>Essential for comparing magnitude</td></tr>
+<tr><td>Headers</td><td>Center-aligned + Bold</td><td>Visually distinct from data</td></tr>
+<tr><td>Gridlines</td><td>Hide on client dashboards</td><td>View → Show → Gridlines (uncheck)</td></tr>
+<tr><td>Alternating rows</td><td>Format → Alternating Colors</td><td>Never manually fill rows</td></tr>
+</tbody></table></div>
+<div class="ca ct-tip"><span class="ci">💡</span><div><strong>The Learning Process</strong><p>1. Look up the function in Google Sheets Function List. 2. Study the arguments. 3. Build a test case on a blank sheet. 4. Try to make it fail — understanding limitations matters as much as usage.</p></div></div>
+</div>`,
+
+'1-3':`<div class="cb"><div class="cb-label">Reference Types Reference Card</div>
+<div class="tw"><table><thead><tr><th>Reference</th><th>Name</th><th>What happens when copied</th></tr></thead><tbody>
+<tr><td><code>A1</code></td><td>Relative</td><td>Both row AND column shift</td></tr>
+<tr><td><code>$A$1</code></td><td>Absolute</td><td>Both row AND column stay fixed</td></tr>
+<tr><td><code>$A1</code></td><td>Mixed — col locked</td><td>Column fixed, row shifts</td></tr>
+<tr><td><code>A$1</code></td><td>Mixed — row locked</td><td>Row fixed, column shifts</td></tr>
+</tbody></table></div>
+<div class="ca ct-warn"><span class="ci">⚠️</span><div><strong>The $C2 Pattern — Critical for Conditional Formatting</strong><p>When highlighting whole rows in conditional formatting, apply the rule to <code>A2:Z100</code> and use the formula <code>=$C2="Done"</code>. The $ locks column C (always checks that column) while the row floats as the rule evaluates each row independently.</p></div></div>
+</div>`,
+
+'2-2':`<div class="cb"><div class="cb-label">Why Named Ranges Are an Acesheets Standard</div>
+<div class="ca ct-key"><span class="ci">🔑</span><div><strong>The Core Rule</strong><p>Never hardcode sheet names or cell coordinates in scripts. Use named ranges instead — if a client moves a cell or renames a tab, the script continues to work without changes.</p></div></div>
+<div class="tw"><table><thead><tr><th>Scenario</th><th>❌ Fragile</th><th>✅ Acesheets Standard</th></tr></thead><tbody>
+<tr><td>Complex formula</td><td><code>=SUM(Sales!D2:D100)*Admin!B2</code></td><td><code>=SUM(Total_Sales)*Commission_Rate</code></td></tr>
+<tr><td>GAS locating data</td><td><code>sheet.getRange("B2")</code></td><td><code>ss.getRangeByName("Input_Date")</code></td></tr>
+<tr><td>GAS finding sheet</td><td><code>ss.getSheetByName("Settings")</code></td><td><code>ss.getRangeByName("Config").getSheet()</code></td></tr>
+</tbody></table></div>
+<div class="ca ct-info"><span class="ci">💡</span><div><strong>Naming Convention</strong><p>Use <code>PascalCase_With_Underscores</code>: <code>Tax_Rate</code>, <code>Client_List</code>, <code>Input_Date</code>, <code>Global_Settings</code>. This makes them instantly recognizable in formulas and scripts.</p></div></div>
+</div>`,
+
+'2-3':`<div class="cb"><div class="cb-label">Essential Conditional Aggregation Functions</div>
+<div class="fg">
+<div class="fi"><div class="fn2">SUMIF(range, criteria, sum_range)</div><div class="fd">Sum values matching ONE condition.</div><span class="fe">=SUMIF(C:C,"Active",D:D)</span></div>
+<div class="fi"><div class="fn2">SUMIFS(sum_r, r1, c1, r2, c2, ...)</div><div class="fd">Sum with MULTIPLE conditions. Sum range is FIRST.</div><span class="fe">=SUMIFS(D:D, C:C,"Active", E:E,"Q1")</span></div>
+<div class="fi"><div class="fn2">COUNTIF(range, criteria)</div><div class="fd">Count cells matching one condition. Supports wildcards.</div><span class="fe">=COUNTIF(B:B,"John*")</span></div>
+<div class="fi"><div class="fn2">AVERAGEIFS(avg_r, r1, c1, ...)</div><div class="fd">Conditional average with multiple criteria.</div><span class="fe">=AVERAGEIFS(D:D, C:C,"Active")</span></div>
+</div>
+<div class="ca ct-warn"><span class="ci">⚠️</span><div><strong>Argument Order — Common Mistake</strong><p>SUMIF: sum_range is the <strong>LAST</strong> argument. SUMIFS: sum_range is the <strong>FIRST</strong> argument. This trips up even experienced developers.</p></div></div>
+</div>`,
+
+'3-4':`<div class="cb"><div class="cb-label">INDEX + MATCH vs VLOOKUP</div>
+<div class="tw"><table><thead><tr><th>Feature</th><th>VLOOKUP</th><th>INDEX + MATCH</th></tr></thead><tbody>
+<tr><td>Look direction</td><td>Right only ❌</td><td>Any direction ✅</td></tr>
+<tr><td>Column insertion safety</td><td>Breaks ❌</td><td>Safe ✅</td></tr>
+<tr><td>Speed on large data</td><td>Slower</td><td>Faster</td></tr>
+<tr><td>Multiple criteria</td><td>Needs array trick</td><td>Native support ✅</td></tr>
+</tbody></table></div>
+<div class="cw"><div class="ct"><span class="clang">Formula</span><span class="cfile">INDEX + MATCH patterns</span><button class="cpbtn" onclick="cpCode(this)">Copy</button></div>
+<pre class="cd"><code><span class="cm">// MATCH = finds the ROW position of a value</span>
+=<span class="fn">MATCH</span>(<span class="str">"Alice"</span>, A:A, <span class="num">0</span>)        <span class="cm">// 0 = exact match</span>
+
+<span class="cm">// INDEX = returns the value AT a position</span>
+=<span class="fn">INDEX</span>(D:D, <span class="num">5</span>)               <span class="cm">// value at row 5 in column D</span>
+
+<span class="cm">// Combined: look up Alice in col A → return col D value</span>
+=<span class="fn">INDEX</span>(D:D, <span class="fn">MATCH</span>(<span class="str">"Alice"</span>, A:A, <span class="num">0</span>))
+
+<span class="cm">// Can look LEFT — impossible with VLOOKUP!</span>
+=<span class="fn">INDEX</span>(A:A, <span class="fn">MATCH</span>(<span class="str">"search_value"</span>, D:D, <span class="num">0</span>))</code></pre></div>
+</div>`,
+
+'3-11':`<div class="cb"><div class="cb-label">FILTER Function — The Acesheets Standard</div>
+<p class="bt">FILTER is the most powerful dynamic formula in modern Google Sheets. It returns rows that meet conditions and updates automatically as source data changes.</p>
+<div class="cw"><div class="ct"><span class="clang">Formula</span><span class="cfile">FILTER — basic to advanced</span><button class="cpbtn" onclick="cpCode(this)">Copy</button></div>
+<pre class="cd"><code><span class="cm">// Basic: return rows where column B = "Active"</span>
+=<span class="fn">FILTER</span>(A:C, B:B=<span class="str">"Active"</span>)
+
+<span class="cm">// AND logic — use * to combine conditions</span>
+=<span class="fn">FILTER</span>(A:D, (B:B=<span class="str">"Active"</span>) * (C:C=<span class="str">"Q1"</span>))
+
+<span class="cm">// OR logic — use + to combine conditions</span>
+=<span class="fn">FILTER</span>(A:C, (B:B=<span class="str">"Pending"</span>) + (B:B=<span class="str">"Active"</span>))
+
+<span class="cm">// Acesheets standard: use array syntax for specific cols</span>
+=<span class="fn">FILTER</span>({A:A,C:C,E:E}, B:B=<span class="str">"Active"</span>)</code></pre></div>
+<div class="ca ct-key"><span class="ci">🏢</span><div><strong>Acesheets FILTER Standard</strong><p>Always use <code>{A:A,C:C,E:E}</code> array syntax instead of <code>A:E</code> when selecting specific columns. If a new column is inserted between A and E, the formula still returns the correct columns. See Module 6 Loom for the internal walkthrough.</p></div></div>
+</div>`,
+
+'5-3':`<div class="cb"><div class="cb-label">The Most Critical GAS Performance Rule</div>
+<div class="ca ct-danger"><span class="ci">🚨</span><div><strong>Never Read or Write Inside a Loop</strong><p>Each getValue()/setValue() call is a separate round-trip to Google's servers. 1,000 rows in a loop = 1,000+ API calls = 60+ seconds. One getValues() call = all 1,000 rows in under 1 second.</p></div></div>
+<div class="cw"><div class="ct"><span class="clang">Apps Script</span><span class="cfile">The correct batch pattern</span><button class="cpbtn" onclick="cpCode(this)">Copy</button></div>
+<pre class="cd"><code><span class="kw">function</span> <span class="fn">processData</span>() {
+  <span class="kw">const</span> <span class="var">sheet</span> = SpreadsheetApp
+    .<span class="fn">getActiveSpreadsheet</span>()
+    .<span class="fn">getSheetByName</span>(<span class="str">"Sales"</span>);
+
+  <span class="cm">// ✅ Step 1: ONE call reads everything (2D array)</span>
+  <span class="kw">const</span> <span class="var">values</span> = <span class="var">sheet</span>.<span class="fn">getDataRange</span>().<span class="fn">getValues</span>();
+
+  <span class="cm">// ✅ Step 2: Process in memory — zero API calls</span>
+  <span class="kw">const</span> <span class="var">output</span> = <span class="var">values</span>.<span class="fn">map</span>((<span class="var">row</span>, <span class="var">i</span>) => {
+    <span class="kw">if</span> (<span class="var">i</span> === <span class="num">0</span>) <span class="kw">return</span> [...<span class="var">row</span>, <span class="str">"Total"</span>]; <span class="cm">// header</span>
+    <span class="kw">const</span> [<span class="var">name</span>, <span class="var">q1</span>, <span class="var">q2</span>, <span class="var">q3</span>, <span class="var">q4</span>] = <span class="var">row</span>;
+    <span class="kw">return</span> [...<span class="var">row</span>, <span class="var">q1</span>+<span class="var">q2</span>+<span class="var">q3</span>+<span class="var">q4</span>];
+  });
+
+  <span class="cm">// ✅ Step 3: ONE call writes everything back</span>
+  <span class="var">sheet</span>.<span class="fn">getRange</span>(<span class="num">1</span>,<span class="num">1</span>,<span class="var">output</span>.length,<span class="var">output</span>[<span class="num">0</span>].length)
+    .<span class="fn">setValues</span>(<span class="var">output</span>);
+}
+<span class="cm">// ❌ NEVER: sheet.getRange(i,1).getValue() inside a loop</span></code></pre></div>
+</div>`,
+
+'6-3':`<div class="cb"><div class="cb-label">Acesheets Named Ranges Complete Standard</div>
+<p class="bt">This is the capstone reading of your training. Named ranges are how we build systems that survive real-world client environments.</p>
+<div class="tw"><table><thead><tr><th>#</th><th>Use Case</th><th>Example</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>Readable formulas</strong></td><td><code>=SUM(Total_Sales)*Commission_Rate</code></td></tr>
+<tr><td>2</td><td><strong>Safe GAS data lookup</strong></td><td><code>ss.getRangeByName("Input_Date").getValue()</code></td></tr>
+<tr><td>3</td><td><strong>Safe sheet handle</strong></td><td><code>ss.getRangeByName("Config").getSheet()</code></td></tr>
+<tr><td>4</td><td><strong>Dashboard navigation</strong></td><td>HYPERLINK using named range coordinates</td></tr>
+<tr><td>5</td><td><strong>Currency updater</strong></td><td>One named range cell GAS writes to refresh rates</td></tr>
+<tr><td>6</td><td><strong>Clear form inputs</strong></td><td><code>ss.getRangeByName("Form_Inputs").clearContent()</code></td></tr>
+</tbody></table></div>
+<div class="cw"><div class="ct"><span class="clang">Apps Script</span><span class="cfile">Named range patterns — production code</span><button class="cpbtn" onclick="cpCode(this)">Copy</button></div>
+<pre class="cd"><code><span class="kw">const</span> <span class="var">ss</span> = SpreadsheetApp.<span class="fn">getActiveSpreadsheet</span>();
+
+<span class="cm">// ✅ CORRECT — survives tab renames</span>
+<span class="kw">const</span> <span class="var">configSheet</span> = <span class="var">ss</span>.<span class="fn">getRangeByName</span>(<span class="str">"Global_Settings"</span>).<span class="fn">getSheet</span>();
+<span class="kw">const</span> <span class="var">inputDate</span> = <span class="var">ss</span>.<span class="fn">getRangeByName</span>(<span class="str">"Input_Date"</span>).<span class="fn">getValue</span>();
+
+<span class="cm">// ❌ FRAGILE — breaks if client renames the "Settings" tab</span>
+<span class="cm">// const sheet = ss.getSheetByName("Settings");</span>
+
+<span class="cm">// ✅ Clear form inputs in one call</span>
+<span class="kw">function</span> <span class="fn">clearForm</span>() {
+  <span class="var">ss</span>.<span class="fn">getRangeByName</span>(<span class="str">"Form_Input_Cells"</span>).<span class="fn">clearContent</span>();
+}</code></pre></div>
+<div class="ca ct-tip"><span class="ci">🎓</span><div><strong>Congratulations — You've completed the Acesheets Training Program!</strong><p>You now have all the knowledge needed to build robust, professional spreadsheet systems the Acesheets way. Share your completion with your team lead and schedule a code review session.</p></div></div>`
+  };
+  return C[id]||`<div class="ca ct-info"><span class="ci">🎬</span><div><strong>Watch the video above</strong><p>This lesson's content is delivered through the video. Follow along with a Google Sheet open, then mark complete when finished.</p></div></div>`;
+}
+
+// ── COMPLETION
+function markDone(id,btn){
+  if(done(id)) return;
+  const u=cu();
+  u.completed.push(id); u.xp=(u.xp||0)+50; u.lastActive=new Date().toISOString();
+  saveDB();
+  btn.textContent='✅ Completed!'; btn.classList.add('completed'); btn.disabled=true;
+  const li=document.getElementById('li-'+id); if(li) li.classList.add('done');
+  updateRing(); updateModBars(); renderHomeProgress();
+  showXP('+50 XP');
+}
+function updateRing(){
+  const pct=Math.round((cu().completed.length/TOTAL)*100);
+  document.getElementById('ring-fill').style.strokeDashoffset=100-pct;
+  document.getElementById('ring-num').textContent=pct+'%';
+  document.getElementById('tpb').style.width=pct+'%';
+}
+function updateModBars(){
+  const u=cu();
+  for(let m=1;m<=6;m++){
+    const ids=Object.keys(LESSONS).filter(k=>LESSONS[k].mod===m);
+    const pct=Math.round(ids.filter(k=>u.completed.includes(k)).length/ids.length*100);
+    const b=document.getElementById('mpf'+m); if(b) b.style.width=pct+'%';
+  }
+}
+function renderHomeProgress(){
+  const u=cu();
+  for(let m=1;m<=6;m++){
+    const ids=Object.keys(LESSONS).filter(k=>LESSONS[k].mod===m);
+    const pct=Math.round(ids.filter(k=>u.completed.includes(k)).length/ids.length*100);
+    const b=document.getElementById('mcp'+m); if(b) b.style.width=pct+'%';
+  }
+  updateModBars();
+}
+function showXP(msg){
+  const t=document.createElement('div'); t.className='xp-toast'; t.textContent=msg;
+  document.body.appendChild(t); setTimeout(()=>t.remove(),2400);
+}
+
+// ── QUIZ
+function ansQ(el,qid,correct){
+  el.closest('.qo').querySelectorAll('li').forEach(l=>{l.onclick=null;l.classList.add('dis')});
+  el.classList.add(correct?'correct':'wrong');
+  const exp=document.getElementById(qid+'-exp'); if(exp) exp.classList.add('on');
+  if(correct) showXP('+10 XP');
+}
+
+// ── SIDEBAR
+let sbOpen=true;
+function toggleSB(){
+  const sb=document.getElementById('sidebar'),m=document.getElementById('main'),
+    hb=document.getElementById('hbtn'),ov=document.getElementById('overlay');
+  if(window.innerWidth<=768){sb.classList.toggle('mob');ov.classList.toggle('show');hb.classList.toggle('open');}
+  else{sbOpen=!sbOpen;hb.classList.toggle('open',!sbOpen);sb.classList.toggle('hidden',!sbOpen);m.classList.toggle('wide',!sbOpen);}
+}
+function closeSB(){
+  document.getElementById('sidebar').classList.remove('mob');
+  document.getElementById('overlay').classList.remove('show');
+  document.getElementById('hbtn').classList.remove('open');
+}
+function filterL(q){
+  const qq=q.toLowerCase();
+  document.querySelectorAll('.li').forEach(item=>{
+    item.style.display=item.querySelector('.lt').textContent.toLowerCase().includes(qq)?'flex':'none';
+  });
+  if(q) for(let n=1;n<=6;n++){const ll=document.getElementById('ll'+n);if(ll){ll.style.maxHeight='9999px';ll.style.overflow='visible';}}
+}
+function cpCode(btn){
+  const code=btn.closest('.cw').querySelector('code');
+  navigator.clipboard.writeText(code?code.innerText:'').then(()=>{
+    btn.textContent='Copied!';btn.classList.add('cp');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('cp');},1800);
+  });
+}
+
+// ── ADMIN
+function openAdmin(){
+  loadDB();document.getElementById('admin-panel').classList.add('on');
+  renderAdminStats();renderTable();renderModBreak();
+}
+function closeAdmin(){document.getElementById('admin-panel').classList.remove('on')}
+function renderAdminStats(){
+  const U=Object.values(DB);
+  const tot=U.reduce((s,u)=>s+u.completed.length,0);
+  const avg=U.length?Math.round(tot/U.length/TOTAL*100):0;
+  const full=U.filter(u=>u.completed.length===TOTAL).length;
+  document.getElementById('admin-stats').innerHTML=`
+    <div class="astat" style="border-top:3px solid var(--green)"><div class="n">${U.length}</div><div class="l">Participants</div></div>
+    <div class="astat" style="border-top:3px solid #1565C0"><div class="n">${avg}%</div><div class="l">Avg Completion</div></div>
+    <div class="astat" style="border-top:3px solid #E65100"><div class="n">${tot}</div><div class="l">Lessons Completed (total)</div></div>
+    <div class="astat" style="border-top:3px solid var(--orange)"><div class="n">${full}</div><div class="l">Fully Graduated</div></div>`;
+}
+function renderTable(){
+  const search=(document.getElementById('asearch').value||'').toLowerCase();
+  const modF=document.getElementById('amod-filter').value;
+  const pctFVal=document.getElementById('apct-filter').value;
+  const users=Object.values(DB).filter(u=>{
+    if(search&&!u.name.toLowerCase().includes(search)&&!u.email.toLowerCase().includes(search)) return false;
+    const pct=Math.round(u.completed.length/TOTAL*100);
+    if(pctFVal==='0'&&pct!==0) return false;
+    if(pctFVal==='100'&&pct!==100) return false;
+    if(['25','50','75'].includes(pctFVal)&&pct<parseInt(pctFVal)) return false;
+    if(modF){const mIds=Object.keys(LESSONS).filter(k=>LESSONS[k].mod===parseInt(modF));if(!mIds.some(k=>u.completed.includes(k))) return false;}
+    return true;
+  });
+  const tbody=document.getElementById('ptbody');
+  if(!users.length){tbody.innerHTML=`<tr><td colspan="7"><div class="no-data"><div style="font-size:32px;margin-bottom:12px">👥</div><div>No participants match the current filter</div></div></td></tr>`;return;}
+  tbody.innerHTML=users.map(u=>{
+    const pct=Math.round(u.completed.length/TOTAL*100);
+    const dots=[1,2,3,4,5,6].map(m=>{
+      const ids=Object.keys(LESSONS).filter(k=>LESSONS[k].mod===m);
+      const dp=Math.round(ids.filter(k=>u.completed.includes(k)).length/ids.length*100);
+      const col=dp===100?'#2E7D32':dp>0?'#1565C0':'#E0E8E0';
+      return `<div class="mdot" title="Module ${m}: ${dp}%" style="background:${col}"></div>`;
+    }).join('');
+    return `<tr>
+      <td class="name-cell">${u.name}</td>
+      <td class="email-cell">${u.email}</td>
+      <td class="date-cell">${new Date(u.started).toLocaleDateString()}</td>
+      <td class="date-cell">${new Date(u.lastActive).toLocaleDateString()}</td>
+      <td style="width:160px"><div class="mini-bar"><div class="mini-fill" style="width:${pct}%"></div></div><span class="pct-text">${pct}% · ${u.completed.length}/${TOTAL} lessons</span></td>
+      <td><div class="mod-dots">${dots}</div></td>
+      <td><span class="xp-badge-cell">⚡ ${u.xp||0} XP</span></td>
+    </tr>`;
+  }).join('');
+}
+function renderModBreak(){
+  const U=Object.values(DB);
+  if(!U.length){document.getElementById('mod-breakdown-rows').innerHTML='<p style="color:var(--muted);font-size:13px;padding:16px">No participant data yet.</p>';return;}
+  document.getElementById('mod-breakdown-rows').innerHTML=[1,2,3,4,5,6].map(m=>{
+    const ids=Object.keys(LESSONS).filter(k=>LESSONS[k].mod===m);
+    const avg=U.reduce((s,u)=>s+ids.filter(k=>u.completed.includes(k)).length,0)/U.length;
+    const pct=Math.round(avg/ids.length*100);
+    return `<div class="mod-row"><span class="mn">${MOD_NAMES[m]} <span style="font-size:10.5px;color:var(--muted2)">(${ids.length} lessons)</span></span>
+    <div class="mb"><div class="mini-bar"><div class="mini-fill" style="width:${pct}%;background:${MOD_COLORS[m]}"></div></div><span class="pct-text">Avg: ${pct}%</span></div></div>`;
+  }).join('');
+}
+function exportCSV(){
+  const U=Object.values(DB);
+  if(!U.length){alert('No participant data to export.');return;}
+  const rows=[['Name','Email','Started','Last Active','Overall %','Lessons Done',...[1,2,3,4,5,6].map(m=>`Mod${m} %`)]];
+  U.forEach(u=>{
+    const pct=Math.round(u.completed.length/TOTAL*100);
+    const mods=[1,2,3,4,5,6].map(m=>{const ids=Object.keys(LESSONS).filter(k=>LESSONS[k].mod===m);return Math.round(ids.filter(k=>u.completed.includes(k)).length/ids.length*100)+'%';});
+    rows.push([u.name,u.email,new Date(u.started).toLocaleDateString(),new Date(u.lastActive).toLocaleDateString(),pct+'%',u.completed.length,...mods]);
+  });
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(rows.map(r=>r.map(v=>`"${v}"`).join(',')).join('\n'));
+  a.download='acesheets_training_'+new Date().toISOString().split('T')[0]+'.csv';
+  a.click();
+}
+function showUserMenu(){
+  if(confirm(`Logged in as: ${CU.name}\n${CU.email}\n\nSwitch account?`)){
+    CU=null;
+    ['topbar','sidebar','main'].forEach(id=>document.getElementById(id).style.display='none');
+    document.getElementById('login-screen').style.display='flex';
+    document.getElementById('in-name').value=''; document.getElementById('in-email').value='';
+  }
+}
+document.getElementById('in-email').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+document.getElementById('in-name').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('in-email').focus()});
+</script>
+</body>
+</html>
+apps-fileview.texmex_20260219.00_p1
+acesheets_training_lms (1).html
+Displaying acesheets_training_lms (1).html. Next
